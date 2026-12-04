@@ -34,6 +34,9 @@ public class ExceptionHandlingMiddleware(RequestDelegate next, ILogger<Exception
             NotFoundException n => new ProblemDetails
             { Status = 404, Title = "Recurso não encontrado", Detail = n.Message },
 
+            ConflictException c => new ProblemDetails
+            { Status = 409, Title = "Conflito", Detail = c.Message },
+
             _ => new ProblemDetails { Status = 500, Title = "Erro interno do servidor" }
         };
 
